@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none" role="img" aria-label="Smart Literacy LMS Banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1117"/>
+      <stop offset="55%" stop-color="#151822"/>
+      <stop offset="100%" stop-color="#1B1F2E"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="84%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="14%" cy="85%" r="42%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.065"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#dotgrid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="19.25" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.5"/>
+
+  <!-- Left Brand Logo Mark -->
+  <g transform="translate(56, 68)">
+    <rect width="72" height="72" rx="18" fill="#151822"/>
+    <rect x="1" y="1" width="70" height="70" rx="17" stroke="#0F766E" stroke-opacity="0.38" stroke-width="1.8"/>
+    
+    <path d="M18 22C18 19.8 19.8 18 22 18H34C35.1 18 36 18.9 36 20V52C36 50.9 35.1 50 34 50H22C19.8 50 18 48.2 18 46V22Z" fill="#0F766E" fill-opacity="0.22" stroke="#0F766E" stroke-width="2"/>
+    <path d="M54 22C54 19.8 52.2 18 50 18H38C36.9 18 36 18.9 36 20V52C36 50.9 36.9 50 38 50H50C52.2 50 54 48.2 54 46V22Z" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="2"/>
+    <line x1="23" y1="27" x2="31" y2="27" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+    <line x1="23" y1="34" x2="31" y2="34" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+    <line x1="41" y1="27" x2="49" y2="27" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+    <line x1="41" y1="34" x2="47" y2="34" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <g transform="translate(148, 74)">
+    <text x="0" y="34" fill="#F8FAFC" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="36" font-weight="800" letter-spacing="-0.02em">Smart Literacy LMS</text>
+    <rect x="432" y="9" width="96" height="24" rx="12" fill="#0F766E" fill-opacity="0.18" stroke="#0F766E" stroke-opacity="0.5"/>
+    <text x="480" y="25" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">Smart LMS</text>
+    <text x="0" y="66" fill="#A1A1AA" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif" font-size="16.5" font-weight="500">교사 출제·진단 대시보드와 학생 몰입형 읽기·평가·리뷰를 결합한 초등 문해력 LMS</text>
+  </g>
+
+  <!-- Feature Pills -->
+  <g transform="translate(56, 188)" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif" font-size="12.5" font-weight="600">
+    <rect x="0" y="0" width="170" height="36" rx="10" fill="#212430" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <circle cx="17" cy="18" r="4" fill="#0F766E"/>
+    <text x="29" y="22.5" fill="#E4E4E7">교사·학생 역할 분리</text>
+    <rect x="180" y="0" width="168" height="36" rx="10" fill="#212430" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <circle cx="197" cy="18" r="4" fill="#10B981"/>
+    <text x="209" y="22.5" fill="#E4E4E7">AI 문해력 진단 출제</text>
+    <rect x="358" y="0" width="160" height="36" rx="10" fill="#212430" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <circle cx="375" cy="18" r="4" fill="#3B82F6"/>
+    <text x="387" y="22.5" fill="#E4E4E7">에디토리얼 읽기 UI</text>
+    <rect x="528" y="0" width="195" height="36" rx="10" fill="#212430" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <circle cx="545" cy="18" r="4" fill="#F59E0B"/>
+    <text x="557" y="22.5" fill="#E4E4E7">Firebase · Gemini AI</text>
+  </g>
+
+  <!-- Footer Tech Meta -->
+  <text x="56" y="268" fill="#71717A" font-family="'JetBrains Mono', monospace" font-size="11.5">React · TypeScript · Vite · Firebase Auth &amp; Firestore · Gemini API</text>
+
+  <!-- Right Stylized Preview Card -->
+  <g transform="translate(812, 46)">
+    
+    <rect width="332" height="228" rx="14" fill="#1C1E26" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+    <rect width="332" height="28" rx="14" fill="#252834"/>
+    <rect y="14" width="332" height="14" fill="#252834"/>
+    <circle cx="16" cy="14" r="3.5" fill="#FF5F56"/>
+    <circle cx="28" cy="14" r="3.5" fill="#FFBD2E"/>
+    <circle cx="40" cy="14" r="3.5" fill="#27C93F"/>
+    <rect x="104" y="8" width="124" height="12" rx="6" fill="#14161D"/>
+    <text x="166" y="17" fill="#A1A1AA" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle">/literacy/teacher</text>
+    <rect x="12" y="38" width="52" height="178" rx="8" fill="#141620" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <rect x="20" y="48" width="36" height="16" rx="4" fill="#0F766E" fill-opacity="0.3" stroke="#0F766E"/>
+    <rect x="20" y="72" width="36" height="14" rx="4" fill="#252836"/>
+    <rect x="20" y="94" width="36" height="14" rx="4" fill="#252836"/>
+    <rect x="20" y="116" width="36" height="14" rx="4" fill="#252836"/>
+    <rect x="72" y="38" width="248" height="178" rx="8" fill="#11131B" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <rect x="84" y="48" width="224" height="24" rx="5" fill="#1F2230" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="94" y="57" width="84" height="6" rx="3" fill="#F8FAFC" fill-opacity="0.8"/>
+    <rect x="258" y="54" width="40" height="12" rx="4" fill="#0F766E"/>
+    <rect x="84" y="82" width="106" height="54" rx="6" fill="#1F2230" stroke="#0F766E" stroke-opacity="0.45"/>
+    <rect x="94" y="94" width="46" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="94" y="108" width="68" height="14" rx="4" fill="#0F766E"/>
+    <rect x="202" y="82" width="106" height="54" rx="6" fill="#1F2230" stroke="#3B82F6" stroke-opacity="0.45"/>
+    <path d="M214 124 L232 110 L250 116 L272 96 L294 102" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="84" y="146" width="224" height="60" rx="6" fill="#1F2230" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="94" y="158" width="204" height="8" rx="2.5" fill="#2D3142"/>
+    <rect x="94" y="172" width="176" height="8" rx="2.5" fill="#262938"/>
+    <rect x="94" y="186" width="142" height="8" rx="2.5" fill="#262938"/>
+  </g>
+</svg>

@@ -1,25 +1,62 @@
 <div align="center">
 
-# 📚 초등 문해력 스마트 코스웨어 (Smart Literacy LMS)
+![Smart Literacy LMS Banner](./docs/assets/banner.svg)
 
-### **에디토리얼 서재 조판과 3D 물리적 인터랙션이 결합된 초등 5·6학년 AI 문해력 진단 및 학습 플랫폼**
+# Smart Literacy LMS
 
-[![React](https://img.shields.io/badge/React-19.2.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.2.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Firebase](https://img.shields.io/badge/Firebase-Firestore_%26_Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald?style=for-the-badge)](./LICENSE)
+**에디토리얼 서재 조판과 인터랙션이 결합된 초등 5·6학년 AI 문해력 진단·학습 코스웨어**  
+*Editorial Smart Literacy Diagnosis & Adaptive Courseware LMS (Grade 5–6)*
 
-<br />
+![React](https://img.shields.io/badge/React-TypeScript_Vite-3178C6?style=flat-square&logo=react&logoColor=61DAFB) ![LMS](https://img.shields.io/badge/LMS-초등_5·6학년_문해력-0F766E?style=flat-square) ![Backend](https://img.shields.io/badge/Backend-Firebase_Firestore-DD2C00?style=flat-square&logo=firebase&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=flat-square)](./LICENSE)
 
-<p align="center">
-  <b>교과 연계 300편 지문 라이브러리</b> · <b>1-Click 퀵 추천 출제</b> · <b>2단계 집중 독해 뷰</b> · <b>실시간 AI 1:1 오답 튜터</b> · <b>Tremor 고대비 데이터 매트릭스</b>
-</p>
+[✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
 
 </div>
 
 ---
+
+## ✨ 핵심 기능
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="교사 대시보드 & AI 문해력 평가 저작" />
+      <strong>교사 대시보드 & AI 문해력 평가 저작</strong><br/><br/>
+      교사가 초등 5·6학년 수준의 지문과 문해력 진단 문항을 생성·배포하고 학급 전체 성취도를 실시간 분석합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="에디토리얼 서재 감성의 학생 평가 경험" />
+      <strong>에디토리얼 서재 감성의 학생 평가 경험</strong><br/><br/>
+      Pretendard와 Noto Serif KR 조판을 결합해 긴 지문도 피로감 없이 집중해서 읽고 답안을 작성할 수 있습니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="자동 채점 & 상세 오답 리뷰 시스템" />
+      <strong>자동 채점 & 상세 오답 리뷰 시스템</strong><br/><br/>
+      응시 완료 즉시 영역별 문해력 진단 결과와 지문 근거 기반 해설 리뷰(`/review/:id`)를 제공합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="역할 기반 라우팅 & Firestore 보안 계층" />
+      <strong>역할 기반 라우팅 & Firestore 보안 계층</strong><br/><br/>
+      교사(`/teacher/*`)와 학생(`/student/*`) 권한을 명확히 분리하고 Firebase Auth/Firestore로 데이터를 보호합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 아키텍처 및 워크플로
+
+<div align="center">
+
+![Smart Literacy LMS Architecture & Workflow](./docs/assets/architecture.svg)
+
+</div>
+
+---
+
+## 📖 상세 안내 및 가이드
 
 ## 🌟 프로젝트 개요 (Overview)
 
