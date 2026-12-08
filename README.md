@@ -9,7 +9,7 @@
 
 ![React](https://img.shields.io/badge/React-TypeScript_Vite-3178C6?style=flat-square&logo=react&logoColor=61DAFB) ![LMS](https://img.shields.io/badge/LMS-초등_5·6학년_문해력-0F766E?style=flat-square) ![Backend](https://img.shields.io/badge/Backend-Firebase_Firestore-DD2C00?style=flat-square&logo=firebase&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=flat-square)](./LICENSE)
 
-[✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+[✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-quick-start) · [📁 프로젝트 구조](#-프로젝트-구조-directory-structure) · [📚 상세 문서](#-개발-문서-모음-documentation)
 
 </div>
 
@@ -34,19 +34,19 @@
     <td width="50%" valign="top">
       <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="자동 채점 & 상세 오답 리뷰 시스템" />
       <strong>자동 채점 & 상세 오답 리뷰 시스템</strong><br/><br/>
-      응시 완료 즉시 영역별 문해력 진단 결과와 지문 근거 기반 해설 리뷰(`/review/:id`)를 제공합니다.
+      응시 완료 즉시 영역별 문해력 진단 결과와 지문 근거 기반 해설 리뷰(<code>/review/:id</code>)를 제공합니다.
     </td>
     <td width="50%" valign="top">
       <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="역할 기반 라우팅 & Firestore 보안 계층" />
       <strong>역할 기반 라우팅 & Firestore 보안 계층</strong><br/><br/>
-      교사(`/teacher/*`)와 학생(`/student/*`) 권한을 명확히 분리하고 Firebase Auth/Firestore로 데이터를 보호합니다.
+      교사(<code>/teacher/*</code>)와 학생(<code>/student/*</code>) 권한을 명확히 분리하고 Firebase Auth/Firestore로 데이터를 보호합니다.
     </td>
   </tr>
 </table>
 
 ---
 
-## 🏗️ 아키텍처 및 워크플로
+## 🔄 아키텍처 및 워크플로
 
 <div align="center">
 
@@ -55,8 +55,6 @@
 </div>
 
 ---
-
-## 📖 상세 안내 및 가이드
 
 ## 🌟 프로젝트 개요 (Overview)
 
@@ -90,7 +88,7 @@
 
 ---
 
-## ✨ 핵심 기능 (Core Features)
+## 🎯 학습 · 평가 세부 기능
 
 ### 👨‍🎓 학생 모드 (Student Workspace)
 1. **오늘의 매일 문해력 훈련 (Daily Habit)**
@@ -121,7 +119,7 @@
 
 ---
 
-## 📐 시스템 아키텍처 (System Architecture)
+## 🧩 데이터 · 컴포넌트 설계 상세
 
 ```mermaid
 flowchart TD
