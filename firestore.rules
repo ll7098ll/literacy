@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
+
     // ===============================================================
     // Assumed Data Model
     // ===============================================================
@@ -10,81 +10,93 @@ service cloud.firestore {
     // Document ID: userId (matches auth.uid)
     // Fields:
     //   - uid: string (required, immutable)
-    //   - role: string (required, 'teacher' or 'student')
-    //   - displayName: string (required)
-    //   - email: string (required)
-    //   - teacherCode: string (optional, required if student)
-    //   - createdAt: string (required, immutable)
+    //   - role: string | null (optional, 'teacher' | 'student', immutable once set)
+    //   - displayName: string (required, 1..99 chars)
+    //   - email: string (required, valid email, <= 254 chars)
+    //   - teacherCode: string (optional, < 100 chars)
+    //   - classCode: string (optional, < 100 chars)
+    //   - gradeLevel: string (optional, <= 50 chars)
+    //   - feedback: string (optional, < 10000 chars)
+    //   - createdAt: string (required, immutable, ISO 8601, <= 64 chars)
+    //
+    // Subcollection: users/{userId}/vocabulary/{wordId}
+    // Fields:
+    //   - word, meaning, hanja?, example?, savedAt?, testId?, id?
     //
     // Collection: tests
     // Document ID: testId
     // Fields:
-    //   - id: string (required, immutable)
-    //   - teacherUid: string (required, immutable)
-    //   - title: string (required)
-    //   - testSet: string (required)
-    //   - createdAt: string (required, immutable)
+    //   - id, teacherUid, title, testSet, createdAt, studentUid?, isDaily?
     //
     // Collection: submissions
     // Document ID: submissionId
     // Fields:
-    //   - id: string (required, immutable)
-    //   - testId: string (required, immutable)
-    //   - studentUid: string (required, immutable)
-    //   - teacherUid: string (required, immutable)
-    //   - answers: string (required)
-    //   - score: number (required)
-    //   - submittedAt: string (required, immutable)
+    //   - id, testId, studentUid, teacherUid, answers, score, stats, submittedAt,
+    //     mode?, strategiesChecked?, readingHabitFeedback?, questionReasonings?, interactiveFeedback?
+    //
+    // Collection: assignments
+    // Document ID: assignmentId
+    // Fields:
+    //   - id, title, assignedDate, testSetIds, teacherUid, createdAt
+    //
+    // Collection: classCodes
+    // Document ID: 6-digit class code
+    // Fields:
+    //   - teacherUid: string (required, immutable, matches auth.uid)
     //
     // ===============================================================
 
     // ===============================================================
     // Helper Functions
     // ===============================================================
-    
+
     function isAuthenticated() {
       return request.auth != null;
     }
-    
+
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
     }
-    
-    function isDocOwner() {
-      return isAuthenticated() && request.auth.uid == resource.data.uid;
-    }
-    
+
     function uidUnchanged() {
       return !('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid;
     }
-    
+
     function uidNotModified() {
       return !('uid' in request.resource.data) || request.resource.data.uid == resource.data.uid;
     }
-    
+
     function hasRequiredFields(fields) {
       return request.resource.data.keys().hasAll(fields);
     }
-    
+
     function isValidEmail(email) {
-      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+      return email is string &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
-    
+
     function isValidDateString(dateStr) {
-      return dateStr is string && dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+      return dateStr is string &&
+             dateStr.size() <= 64 &&
+             dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
     }
-    
+
     function getMyTeacherCode() {
       let userDoc = get(/databases/$(database)/documents/users/$(request.auth.uid));
       return userDoc != null ? userDoc.data.get('teacherCode', null) : null;
     }
 
     // ===============================================================
-    // Domain Validators
+    // Domain Validators (Used in BOTH create and update)
     // ===============================================================
-    
+
     function isValidUser(data) {
       return hasRequiredFields(['uid', 'displayName', 'email', 'createdAt']) &&
+             data.keys().hasOnly([
+               'uid', 'role', 'displayName', 'email',
+               'teacherCode', 'classCode', 'gradeLevel', 'feedback', 'createdAt'
+             ]) &&
              data.uid is string && data.uid.size() > 0 && data.uid.size() < 100 &&
              (!('role' in data) || data.role == null || data.role in ['teacher', 'student']) &&
              data.displayName is string && data.displayName.size() > 0 && data.displayName.size() < 100 &&
@@ -92,9 +104,20 @@ service cloud.firestore {
              isValidDateString(data.createdAt) &&
              (!('teacherCode' in data) || (data.teacherCode is string && data.teacherCode.size() < 100)) &&
              (!('classCode' in data) || (data.classCode is string && data.classCode.size() < 100)) &&
+             (!('gradeLevel' in data) || (data.gradeLevel is string && data.gradeLevel.size() <= 50)) &&
              (!('feedback' in data) || (data.feedback is string && data.feedback.size() < 10000));
     }
-    
+
+    function isValidVocabulary(data) {
+      return data.keys().size() > 0 && data.keys().size() <= 15 &&
+             (!('id' in data) || (data.id is string && data.id.size() <= 100)) &&
+             (!('word' in data) || (data.word is string && data.word.size() > 0 && data.word.size() <= 100)) &&
+             (!('meaning' in data) || (data.meaning is string && data.meaning.size() <= 2000)) &&
+             (!('hanja' in data) || (data.hanja is string && data.hanja.size() <= 100)) &&
+             (!('example' in data) || (data.example is string && data.example.size() <= 1000)) &&
+             (!('savedAt' in data) || data.savedAt is timestamp || (data.savedAt is string && data.savedAt.size() <= 64));
+    }
+
     function isValidTest(data) {
       return hasRequiredFields(['id', 'teacherUid', 'title', 'testSet', 'createdAt']) &&
              data.id is string && data.id.size() > 0 && data.id.size() < 100 &&
@@ -108,6 +131,11 @@ service cloud.firestore {
 
     function isValidSubmission(data) {
       return hasRequiredFields(['id', 'testId', 'studentUid', 'teacherUid', 'answers', 'score', 'stats', 'submittedAt']) &&
+             data.keys().hasOnly([
+               'id', 'testId', 'studentUid', 'teacherUid', 'answers', 'score', 'stats',
+               'mode', 'strategiesChecked', 'readingHabitFeedback',
+               'questionReasonings', 'interactiveFeedback', 'submittedAt'
+             ]) &&
              data.id is string && data.id.size() > 0 && data.id.size() < 100 &&
              data.testId is string && data.testId.size() > 0 && data.testId.size() < 100 &&
              data.studentUid is string && data.studentUid.size() > 0 && data.studentUid.size() < 100 &&
@@ -118,18 +146,28 @@ service cloud.firestore {
              isValidDateString(data.submittedAt) &&
              (!('mode' in data) || (data.mode is string && data.mode.size() < 50)) &&
              (!('strategiesChecked' in data) || (data.strategiesChecked is string && data.strategiesChecked.size() < 100000)) &&
-             (!('readingHabitFeedback' in data) || data.readingHabitFeedback == null || (data.readingHabitFeedback is string && data.readingHabitFeedback.size() < 100000));
+             (!('readingHabitFeedback' in data) || data.readingHabitFeedback == null || (data.readingHabitFeedback is string && data.readingHabitFeedback.size() < 100000)) &&
+             (!('questionReasonings' in data) || (data.questionReasonings is string && data.questionReasonings.size() < 100000)) &&
+             (!('interactiveFeedback' in data) || (data.interactiveFeedback is string && data.interactiveFeedback.size() < 100000));
     }
 
     function isValidAssignment(data) {
       return hasRequiredFields(['id', 'title', 'assignedDate', 'testSetIds', 'teacherUid', 'createdAt']) &&
+             data.keys().hasOnly(['id', 'title', 'assignedDate', 'testSetIds', 'teacherUid', 'createdAt']) &&
              data.id is string && data.id.size() > 0 && data.id.size() < 100 &&
              data.title is string && data.title.size() > 0 && data.title.size() < 200 &&
              data.assignedDate is string && data.assignedDate.size() > 0 && data.assignedDate.size() < 50 &&
-             data.testSetIds is list &&
+             data.testSetIds is list && data.testSetIds.size() > 0 && data.testSetIds.size() <= 50 &&
              data.teacherUid is string && data.teacherUid.size() > 0 && data.teacherUid.size() < 100 &&
              data.teacherUid == request.auth.uid &&
              isValidDateString(data.createdAt);
+    }
+
+    function isValidClassCode(data) {
+      return data.keys().hasOnly(['teacherUid']) &&
+             data.teacherUid is string &&
+             data.teacherUid.size() > 0 &&
+             data.teacherUid.size() <= 128;
     }
 
     // ===============================================================
@@ -139,86 +177,97 @@ service cloud.firestore {
     match /users/{userId} {
       // Users can read their own profile.
       // Teachers can read profiles of students who have their teacherCode.
-      allow read: if isOwner(userId) || 
-                     (resource != null && resource.data.teacherCode == request.auth.uid);
-      
-      allow create: if isOwner(userId) && 
-                       isValidUser(request.resource.data) && 
+      allow read: if isOwner(userId) ||
+                     (isAuthenticated() && resource != null && resource.data.teacherCode == request.auth.uid);
+
+      allow create: if isOwner(userId) &&
+                       isValidUser(request.resource.data) &&
                        uidUnchanged();
-                       
-      // User can update their own profile; Teachers can update feedback for their students
-      allow update: if (isOwner(userId) && isValidUser(request.resource.data) && uidNotModified()) ||
-                       (isAuthenticated() && resource != null && resource.data.teacherCode == request.auth.uid);
-                       
+
+      // User can update their own profile (without escalating role or altering createdAt);
+      // Teachers can ONLY update the feedback field for their students.
+      allow update: if (isOwner(userId) &&
+                        isValidUser(request.resource.data) &&
+                        uidNotModified() &&
+                        request.resource.data.createdAt == resource.data.createdAt &&
+                        (!('role' in resource.data) || resource.data.role == null || request.resource.data.role == resource.data.role)) ||
+                       (isAuthenticated() &&
+                        resource != null &&
+                        resource.data.teacherCode == request.auth.uid &&
+                        isValidUser(request.resource.data) &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feedback']));
+
       allow delete: if false; // No deletion for now
-      
+
       match /vocabulary/{wordId} {
-        allow read, write: if isOwner(userId);
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidVocabulary(request.resource.data);
+        allow delete: if isOwner(userId);
       }
     }
 
     match /tests/{testId} {
       // Teachers can read their own tests.
       // Students can read tests created by their teacher, or their own daily tests.
-      allow read: if isAuthenticated() && 
-                     (resource.data.teacherUid == request.auth.uid || 
+      allow read: if isAuthenticated() &&
+                     (resource.data.teacherUid == request.auth.uid ||
                       resource.data.teacherUid == getMyTeacherCode() ||
                       (resource.data.teacherUid == 'system' && resource.data.studentUid == request.auth.uid));
-                      
-      allow create: if isAuthenticated() && 
+
+      allow create: if isAuthenticated() &&
                        isValidTest(request.resource.data) &&
-                       (request.resource.data.teacherUid == request.auth.uid || 
+                       (request.resource.data.teacherUid == request.auth.uid ||
                         ((request.resource.data.teacherUid == 'system' || request.resource.data.teacherUid == getMyTeacherCode()) && request.resource.data.studentUid == request.auth.uid && request.resource.data.isDaily == true));
-                       
-      allow update: if isAuthenticated() && 
-                       (resource.data.teacherUid == request.auth.uid || 
+
+      allow update: if isAuthenticated() &&
+                       (resource.data.teacherUid == request.auth.uid ||
                         ((resource.data.teacherUid == 'system' || resource.data.teacherUid == getMyTeacherCode()) && resource.data.studentUid == request.auth.uid)) &&
                        isValidTest(request.resource.data) &&
                        request.resource.data.id == resource.data.id &&
                        request.resource.data.teacherUid == resource.data.teacherUid &&
                        (!('studentUid' in resource.data) || request.resource.data.studentUid == resource.data.studentUid) &&
                        request.resource.data.createdAt == resource.data.createdAt;
-                       
-      allow delete: if isAuthenticated() && 
-                       (resource.data.teacherUid == request.auth.uid || 
+
+      allow delete: if isAuthenticated() &&
+                       (resource.data.teacherUid == request.auth.uid ||
                         ((resource.data.teacherUid == 'system' || resource.data.teacherUid == getMyTeacherCode()) && resource.data.studentUid == request.auth.uid));
     }
 
     match /submissions/{submissionId} {
       // Students can read their own submissions.
       // Teachers can read submissions for their tests.
-      allow read: if isAuthenticated() && 
-                     (resource.data.studentUid == request.auth.uid || 
+      allow read: if isAuthenticated() &&
+                     (resource.data.studentUid == request.auth.uid ||
                       resource.data.teacherUid == request.auth.uid);
-                      
-      allow create: if isAuthenticated() && 
+
+      allow create: if isAuthenticated() &&
                        isValidSubmission(request.resource.data) &&
                        request.resource.data.studentUid == request.auth.uid;
-                       
+
       allow update: if false; // Submissions are immutable once created
-      
+
       allow delete: if false; // Submissions cannot be deleted
     }
 
     match /assignments/{assignmentId} {
       // Teachers can read/write their own assignments.
       // Students can read assignments created by their teacher.
-      allow read: if isAuthenticated() && 
-                     (resource.data.teacherUid == request.auth.uid || 
+      allow read: if isAuthenticated() &&
+                     (resource.data.teacherUid == request.auth.uid ||
                       resource.data.teacherUid == getMyTeacherCode());
-                      
-      allow create: if isAuthenticated() && 
+
+      allow create: if isAuthenticated() &&
                        isValidAssignment(request.resource.data) &&
                        request.resource.data.teacherUid == request.auth.uid;
-                       
-      allow update: if isAuthenticated() && 
+
+      allow update: if isAuthenticated() &&
                        resource.data.teacherUid == request.auth.uid &&
                        isValidAssignment(request.resource.data) &&
                        request.resource.data.id == resource.data.id &&
                        request.resource.data.teacherUid == resource.data.teacherUid &&
                        request.resource.data.createdAt == resource.data.createdAt;
-                       
-      allow delete: if isAuthenticated() && 
+
+      allow delete: if isAuthenticated() &&
                        resource.data.teacherUid == request.auth.uid;
     }
 
@@ -226,8 +275,19 @@ service cloud.firestore {
       // Students lookup teacherUid during sign-up
       allow read: if isAuthenticated();
       // Teachers can create and manage their own code mappings
-      allow create: if isAuthenticated() && request.resource.data.teacherUid == request.auth.uid;
-      allow update, delete: if isAuthenticated() && resource.data.teacherUid == request.auth.uid;
+      allow create: if isAuthenticated() &&
+                       isValidClassCode(request.resource.data) &&
+                       request.resource.data.teacherUid == request.auth.uid;
+      allow update: if isAuthenticated() &&
+                       resource.data.teacherUid == request.auth.uid &&
+                       isValidClassCode(request.resource.data) &&
+                       request.resource.data.teacherUid == resource.data.teacherUid;
+      allow delete: if isAuthenticated() && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // Explicit top-level default deny for all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
