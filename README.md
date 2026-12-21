@@ -7,7 +7,7 @@
 **에디토리얼 서재 조판과 인터랙션이 결합된 초등 5·6학년 AI 문해력 진단·학습 코스웨어**  
 *Editorial Smart Literacy Diagnosis & Adaptive Courseware LMS (Grade 5–6)*
 
-![React](https://img.shields.io/badge/React-TypeScript_Vite-3178C6?style=flat-square&logo=react&logoColor=61DAFB) ![LMS](https://img.shields.io/badge/LMS-초등_5·6학년_문해력-0F766E?style=flat-square) ![Backend](https://img.shields.io/badge/Backend-Firebase_Firestore-DD2C00?style=flat-square&logo=firebase&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=flat-square)](./LICENSE)
+![React](https://img.shields.io/badge/React-TypeScript_Vite-3178C6?style=flat-square&logo=react&logoColor=61DAFB) ![LMS](https://img.shields.io/badge/LMS-초등_5·6학년_문해력-0F766E?style=flat-square) ![Backend](https://img.shields.io/badge/Backend-Firebase_Firestore-DD2C00?style=flat-square&logo=firebase&logoColor=white) [![CI](https://github.com/ll7098ll/literacy/actions/workflows/ci.yml/badge.svg)](https://github.com/ll7098ll/literacy/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=flat-square)](./LICENSE)
 
 [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-quick-start) · [📁 프로젝트 구조](#-프로젝트-구조-directory-structure) · [📚 상세 문서](#-개발-문서-모음-documentation)
 
@@ -20,7 +20,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="교사 대시보드 & AI 문해력 평가 저작" />
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="교사 대시보드 &amp; AI 문해력 평가 저작" />
       <strong>교사 대시보드 & AI 문해력 평가 저작</strong><br/><br/>
       교사가 초등 5·6학년 수준의 지문과 문해력 진단 문항을 생성·배포하고 학급 전체 성취도를 실시간 분석합니다.
     </td>
@@ -32,12 +32,12 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="자동 채점 & 상세 오답 리뷰 시스템" />
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="자동 채점 &amp; 상세 오답 리뷰 시스템" />
       <strong>자동 채점 & 상세 오답 리뷰 시스템</strong><br/><br/>
       응시 완료 즉시 영역별 문해력 진단 결과와 지문 근거 기반 해설 리뷰(<code>/review/:id</code>)를 제공합니다.
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="역할 기반 라우팅 & Firestore 보안 계층" />
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="역할 기반 라우팅 &amp; Firestore 보안 계층" />
       <strong>역할 기반 라우팅 & Firestore 보안 계층</strong><br/><br/>
       교사(<code>/teacher/*</code>)와 학생(<code>/student/*</code>) 권한을 명확히 분리하고 Firebase Auth/Firestore로 데이터를 보호합니다.
     </td>
@@ -157,7 +157,7 @@ flowchart TD
 ## 📂 프로젝트 구조 (Directory Structure)
 
 ```
-literacy-lms-github-upload/
+literacy/
 ├── components/                 # 공통 UI 및 복합 컴포넌트
 │   ├── ui/                     # 3D 물리 디자인 시스템 아토믹 컴포넌트
 │   │   ├── Badge.tsx           # 출판 검수 도장형 스탬프 배지
@@ -206,8 +206,8 @@ literacy-lms-github-upload/
 
 ### 1. 저장소 복제 (Clone Repository)
 ```bash
-git clone https://github.com/your-username/literacy-lms.git
-cd literacy-lms
+git clone https://github.com/ll7098ll/literacy.git
+cd literacy
 ```
 
 ### 2. 패키지 설치 (Install Dependencies)
